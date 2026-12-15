@@ -11,9 +11,27 @@ Il intègre trois composants principaux :
 
 Le débit applicatif est estimé pour deux formats de charge utile afin d'évaluer le coût réseau de chaque choix.
 
+## Prérequis
+
+Les outils suivants sont nécessaires :
+
+- Python 3
+- paho-mqtt :
+  ```
+  pip install paho-mqtt
+  ```
+- Eclipse Mosquitto
+- Node.js
+- Node-RED :
+  ```
+  npm install -g --unsafe-perm node-red
+  ```
+- `node-red-dashboard`
+- Wireshark
+
 ## Auteurs
 
-- **[Oussama Teyib](https://orcid.org/0009-0008-0248-1545)**
+- **[Teyib Oussama](https://orcid.org/0009-0008-0248-1545)**
 - **Jules Wesny**
 - **Abdi Souhaib**
 
