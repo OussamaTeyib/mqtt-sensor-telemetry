@@ -79,44 +79,6 @@
         }
     },
     {
-        "id": "59d20170941e90f4",
-        "type": "ui-page",
-        "name": "Page 1",
-        "ui": "2dc7e957c378a095",
-        "path": "/page1",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "87273d3290d3d464",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": 0,
-                "cols": 3
-            },
-            {
-                "name": "Tablet",
-                "px": 576,
-                "cols": 6
-            },
-            {
-                "name": "Small Desktop",
-                "px": 768,
-                "cols": 9
-            },
-            {
-                "name": "Desktop",
-                "px": 1024,
-                "cols": 12
-            }
-        ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 2,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
         "id": "a5d5c78fca74fa1e",
         "type": "ui-page",
         "name": "Supervision E4",
@@ -162,6 +124,22 @@
         "width": 6,
         "height": 1,
         "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "2fa5797c4b5fd07a",
+        "type": "ui-group",
+        "name": "État",
+        "page": "a5d5c78fca74fa1e",
+        "width": 6,
+        "height": 1,
+        "order": -1,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -534,5 +512,50 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "bd23be4ca28efdb2",
+        "type": "mqtt in",
+        "z": "2ca1a8dca1310b95",
+        "name": "",
+        "topic": "industrie/noeud1/etat",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "c1f03d4d67e4f088",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 360,
+        "wires": [
+            [
+                "8c5d798982ac7c49"
+            ]
+        ]
+    },
+    {
+        "id": "8c5d798982ac7c49",
+        "type": "ui-text",
+        "z": "2ca1a8dca1310b95",
+        "group": "2fa5797c4b5fd07a",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "État du nœud",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 380,
+        "y": 360,
+        "wires": []
     }
 ]
