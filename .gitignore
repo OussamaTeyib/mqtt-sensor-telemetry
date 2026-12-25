@@ -1,2 +1,9 @@
+# Node-RED automatic backup files
 .*.backup
+
+# Node-RED credentials
 flows_cred.json
+
+# Temporary Office files
+~$*
+~WRL*.tmp
