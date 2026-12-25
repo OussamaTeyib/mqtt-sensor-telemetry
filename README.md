@@ -2,41 +2,48 @@
 
 Ce projet vise à concevoir la télémétrie d'un nœud embarqué à ressources limitées, en simulant un capteur qui publie ses mesures par MQTT et en supervisant son état depuis un tableau de bord Web.
 
-## Description
+## Fonctionnalités
 
-Il intègre trois composants principaux :
-1. **Nœud capteur simulé** : un programme Python (paho-mqtt) génère trois grandeurs (par exemple température, humidité et niveau de batterie) et les publie à des périodes configurables. Il utilise les messages retenus et le Last Will pour signaler son état en ligne ou hors ligne.
-2. **Courtier MQTT** : Eclipse Mosquitto reçoit les publications et les distribue aux abonnés. Les échanges sont capturés avec Wireshark afin d'analyser la qualité de service, le message retenu et la charge utile.
-3. **Tableau de bord Node-RED** : il affiche les valeurs en temps réel, l'historique des 10 dernières minutes et l'état du nœud, et déclenche une alarme si aucune donnée n'est reçue depuis plus de trois périodes.
-
-Le débit applicatif est estimé pour deux formats de charge utile afin d'évaluer le coût réseau de chaque choix.
+- Publication de la température, de la pression et de l'humidité (JSON, QoS 0), avec une période configurable (2 s par défaut)
+- État du nœud retenu (QoS 1) : `CONNECTE`, `ARRET` ou `PANNE` (Last Will)
+- Jauges et historique de 10 minutes
+- Alarme après 6 s sans données (réglée pour la période de 2 s)
 
 ## Prérequis
 
-Les outils suivants sont nécessaires :
-
-- Python 3
-- paho-mqtt :
-  ```
-  pip install paho-mqtt
-  ```
+- Python 3 et paho-mqtt : `pip install paho-mqtt`
 - Eclipse Mosquitto
-- Node.js
-- Node-RED :
-  ```
-  npm install -g --unsafe-perm node-red
-  ```
-- `node-red-dashboard`
-- Wireshark
+- Node.js et Node-RED : `npm install -g --unsafe-perm node-red`
+- `@flowfuse/node-red-dashboard` (menu Node-RED → Manage palette)
+- Wireshark (pour ouvrir la capture)
 
-## Auteurs
+## Utilisation
 
-- **[Teyib Oussama](https://orcid.org/0009-0008-0248-1545)**
-- **Jules Wesny**
-- **Abdi Souhaib**
+1. Vérifier que Mosquitto est lancé (port 1883).
+2. Depuis le dossier du projet (invite de commandes Windows) :
+   ```
+   node-red "%cd%\flows.json"
+   ```
+3. Dans une autre fenêtre :
+   ```
+   python capteur.py
+   ```
+   Pour une autre période, par exemple 5 s : `python capteur.py 5`
+4. Ouvrir http://localhost:1880/dashboard
 
-Supervision par :
-- **Dr. Abdelhadi Assir**
+## Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| `capteur.py` | Capteur simulé |
+| `flows.json` | Flux Node-RED et tableau de bord |
+| `capture_e4.pcapng` | Capture Wireshark |
+| `mesures_e4.csv` | Trames de mesures exportées |
+| `analyse_mesures.py` | Analyse : `python analyse_mesures.py` |
+
+## Résultats
+
+Sur 131 messages : période moyenne de 2,0032 s et débit applicatif de 40,8 octets/s en JSON (10 octets/s calculés en binaire).
 
 ## Licence
 
