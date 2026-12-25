@@ -165,7 +165,8 @@
         "y": 200,
         "wires": [
             [
-                "5b0250de5a995ab1"
+                "5b0250de5a995ab1",
+                "22a6a0343bbf79f0"
             ]
         ]
     },
@@ -556,6 +557,55 @@
         "valueType": "msg",
         "x": 380,
         "y": 360,
+        "wires": []
+    },
+    {
+        "id": "22a6a0343bbf79f0",
+        "type": "trigger",
+        "z": "2ca1a8dca1310b95",
+        "name": "",
+        "op1": "OK",
+        "op2": "ALARME : aucune donnée",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "6",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 360,
+        "y": 60,
+        "wires": [
+            [
+                "823b98005f610243"
+            ]
+        ]
+    },
+    {
+        "id": "823b98005f610243",
+        "type": "ui-text",
+        "z": "2ca1a8dca1310b95",
+        "group": "2fa5797c4b5fd07a",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Alarme",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 640,
+        "y": 60,
         "wires": []
     }
 ]
