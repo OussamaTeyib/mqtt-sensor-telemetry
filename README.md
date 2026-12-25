@@ -35,6 +35,7 @@ Ce projet vise à concevoir la télémétrie d'un nœud embarqué à ressources 
 
 | Fichier | Contenu |
 |---|---|
+| `mosquitto.conf` | Configuration du courtier |
 | `capteur.py` | Capteur simulé |
 | `flows.json` | Flux Node-RED et tableau de bord |
 | `capture_e4.pcapng` | Capture Wireshark |
